@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weekly Budget Tracker</title>
+    <link rel="manifest" href="data:application/json;base64,eyJuYW1lIjoiV2Vla2x5IEJ1ZGdldCBUcmFja2VyIiwic2hvcnRfbmFtZSI6IkJ1ZGdldCBUcmFja2VyIiwic3RhcnRfdXJsIjoiLiIsImRpc3BsYXkiOiJzdGFuZGFsb25lIiwiYmFja2dyb3VuZF9jb2xvciI6IiMxYTFhMWEiLCJ0aGVtZV9jb2xvciI6IiM2NjdlZWEiLCJpY29ucyI6W3sic3JjIjoiZGF0YTppbWFnZS9zdmcreG1sO2Jhc2U2NCxQSE4yWnlCNGJXeHVjejBpYUhSMGNEb3ZMM2QzZHk1M015NXZjbWN2TWpBd01DOXpkbWNpSUhkcFpIUm9QU0l5TkRBaUlHaGxhV2RvZEQwaU1qUXdJaUJtYVd4c1BTSWpOalkzWldWaElqNDhjbVZqZENCM2FXUjBhRDBpTWpRd0lpQm9aV2xuYUhROUlqSTBNQ0lpSUdacGJHdzlJaU0yTmpkbFpXRWlMejQ4TDNOMlp6ND0iLCJzaXplcyI6IjI0MHgyNDAiLCJ0eXBlIjoiaW1hZ2Uvc3ZnK3htbCJ9XX0=">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #1a1a1a;
+            color: #e0e0e0;
+            line-height: 1.6;
+        }
+        
+        .header {
+            text-align: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 32px rgba(102, 126, 234, 0.3);
+        }
+        
+        .header h1 {
+            margin: 0 0 10px 0;
+            font-size: 2.2em;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .save-status {
+            text-align: center;
+            padding: 12px;
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+            color: white;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-weight: bold;
+            box-shadow: 0 4px 12px rgba(46, 204, 113, 0.3);
+        }
+        
+        .export-section {
+            text-align: center;
+            margin-bottom: 25px;
+            padding: 20px;
+            background: #2d2d2d;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            border: 1px solid #404040;
+        }
+        
+        .export-section h3 {
+            margin-top: 0;
+            color: #ffffff;
+        }
+        
+        .export-btn {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 6px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+        }
+        
+        .export-btn:hover {
+            background: linear-gradient(135deg, #45a049, #3e8e41);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(76, 175, 80, 0.4);
+        }
+        
+        .clear-btn {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 6px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(231, 76, 60, 0.3);
+        }
+        
+        .clear-btn:hover {
+            background: linear-gradient(135deg, #c0392b, #a93226);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(231, 76, 60, 0.4);
+        }
+        
+        .week-container {
+            background: #2d2d2d;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+            overflow: hidden;
+            border: 1px solid #404040;
+            transition: all 0.3s ease;
+        }
+        
+        .week-container:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+        }
+        
+        .week-header {
+            background: linear-gradient(135deg, #34495e, #2c3e50);
+            color: white;
+            padding: 18px;
+            font-weight: bold;
+            font-size: 18px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .week-content {
+            padding: 25px;
+        }
+        
+        .income-section {
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+            padding: 18px;
+            border-radius: 8px;
+            margin-bottom: 18px;
+            box-shadow: 0 4px 12px rgba(46, 204, 113, 0.2);
+        }
+        
+        .bills-section {
+            background: linear-gradient(135deg, #f39c12, #e67e22);
+            padding: 18px;
+            border-radius: 8px;
+            margin-bottom: 18px;
+            box-shadow: 0 4px 12px rgba(243, 156, 18, 0.2);
+        }
+        
+        .spending-section {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            padding: 18px;
+            border-radius: 8px;
+            margin-bottom: 18px;
+            box-shadow: 0 4px 12px rgba(52, 152, 219, 0.2);
+        }
+        
+        .savings-section {
+            background: linear-gradient(135deg, #9b59b6, #8e44ad);
+            padding: 18px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(155, 89, 182, 0.2);
+        }
+        
+        .bill-item, .spending-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.95);
+            color: #2c3e50;
+            border-radius: 6px;
+            border-left: 4px solid rgba(255, 255, 255, 0.8);
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .bill-item:hover, .spending-item:hover {
+            transform: translateX(4px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        .bill-item label {
+            display: flex;
+            align-items: center;
+            flex: 1;
+            font-weight: 500;
+        }
+        
+        .bill-item input[type="checkbox"] {
+            margin-right: 12px;
+            transform: scale(1.3);
+            accent-color: #3498db;
+        }
+        
+        .amount-input {
+            width: 90px;
+            padding: 8px;
+            border: 2px solid #bdc3c7;
+            border-radius: 6px;
+            text-align: center;
+            margin-left: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            background: white;
+            color: #2c3e50;
+            transition: border-color 0.2s ease;
+        }
+        
+        .amount-input:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        }
+        
+        .section-title {
+            font-weight: bold;
+            color: white;
+            margin-bottom: 15px;
+            font-size: 17px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .total-row {
+            font-weight: bold;
+            border-top: 2px solid rgba(255, 255, 255, 0.3);
+            padding-top: 12px;
+            margin-top: 15px;
+            color: white;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+        }
+        
+        .summary {
+            background: linear-gradient(135deg, #34495e, #2c3e50);
+            padding: 18px;
+            border-radius: 8px;
+            margin-top: 20px;
+            color: white;
+            box-shadow: 0 4px 12px rgba(52, 73, 94, 0.3);
+        }
+        
+        .summary .section-title {
+            color: #ecf0f1;
+            margin-bottom: 12px;
+        }
+        
+        .summary div {
+            margin-bottom: 8px;
+            padding: 4px 0;
+        }
+        
+        .summary strong {
+            color: #f1c40f;
+            font-size: 1.1em;
+        }
+        
+        .cumulative-highlight {
+            background: linear-gradient(135deg, #f1c40f, #f39c12);
+            color: #2c3e50;
+            padding: 8px 12px;
+            border-radius: 6px;
+            margin: 8px 0;
+            font-weight: bold;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(241, 196, 15, 0.3);
+        }
+        
+        @media print {
+            body { 
+                background: white; 
+                color: black;
+            }
+            .week-container { 
+                break-inside: avoid;
+                background: white;
+                border: 1px solid #ccc;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .week-content {
+                padding: 15px;
+            }
+            
+            .bill-item, .spending-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+            
+            .amount-input {
+                margin-left: 0;
+                width: 100%;
+                max-width: 120px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>💰 Weekly Budget Tracker</h1>
+        <p>November 2025 - May 2026 | Dark Mode</p>
+    </div>
+
+    <div class="save-status" id="save-status">
+        ✅ All data automatically saves as you type!
+    </div>
+
+    <div class="export-section">
+        <h3>📥 Export & Management</h3>
+        <button class="export-btn" onclick="exportToCSV()">Download CSV</button>
+        <button class="export-btn" onclick="copyToClipboard()">Copy for Google Sheets</button>
+        <button class="export-btn" onclick="window.print()">Print/PDF</button>
+        <button class="clear-btn" onclick="clearAllData()">Clear All Data</button>
+        <p style="color: #bdc3c7;"><em>Your data saves automatically. Cumulative savings track your total progress!</em></p>
+    </div>
+
+    <div id="weeks-container"></div>
+
+    <script>
+        // Data storage object
+        let budgetData = {};
+
+        // Load saved data on page load
+        function loadSavedData() {
+            try {
+                const saved = JSON.parse(localStorage.getItem('budgetTrackerData') || '{}');
+                budgetData = saved;
+            } catch (error) {
+                budgetData = {};
+            }
+        }
+
+        // Save data to local storage
+        function saveData() {
+            try {
+                localStorage.setItem('budgetTrackerData', JSON.stringify(budgetData));
+                showSaveStatus('✅ Data saved successfully!', 'linear-gradient(135deg, #27ae60, #2ecc71)', 'white');
+            } catch (error) {
+                // Fallback for environments that don't support localStorage
+                showSaveStatus('⚠️ Data saving not available in this environment', 'linear-gradient(135deg, #f39c12, #e67e22)', 'white');
+            }
+        }
+
+        // Show save status
+        function showSaveStatus(message, bgColor, textColor) {
+            const statusEl = document.getElementById('save-status');
+            statusEl.textContent = message;
+            statusEl.style.background = bgColor;
+            statusEl.style.color = textColor;
+            
+            setTimeout(() => {
+                statusEl.textContent = '✅ All data automatically saves as you type!';
+                statusEl.style.background = 'linear-gradient(135deg, #27ae60, #2ecc71)';
+                statusEl.style.color = 'white';
+            }, 3000);
+        }
+
+        // Generate weeks from November 2025 to May 2026
+        function generateWeeks() {
+            const weeks = [];
+            const startDate = new Date(2025, 10, 3); // November 3, 2025 (Monday)
+            const endDate = new Date(2026, 4, 31); // May 31, 2026
+            
+            let currentDate = new Date(startDate);
+            let weekNumber = 1;
+            
+            while (currentDate <= endDate) {
+                const weekEnd = new Date(currentDate);
+                weekEnd.setDate(weekEnd.getDate() + 6);
+                
+                const month = currentDate.toLocaleDateString('en-US', { month: 'long' });
+                const year = currentDate.getFullYear();
+                
+                weeks.push({
+                    number: weekNumber,
+                    start: new Date(currentDate),
+                    end: new Date(weekEnd),
+                    month: month,
+                    year: year
+                });
+                
+                currentDate.setDate(currentDate.getDate() + 7);
+                weekNumber++;
+            }
+            
+            return weeks;
+        }
+
+        function formatDate(date) {
+            return date.toLocaleDateString('en-US', { 
+                month: 'short', 
+                day: 'numeric'
+            });
+        }
+
+        function createWeekHTML(week) {
+            return `
+                <div class="week-container">
+                    <div class="week-header">
+                        📅 Week ${week.number} - ${formatDate(week.start)} to ${formatDate(week.end)}, ${week.year}
+                    </div>
+                    <div class="week-content">
+                        <div class="income-section">
+                            <div class="section-title">💰 Weekly Income</div>
+                            <div class="bill-item">
+                                <label>
+                                    <input type="checkbox" id="income-${week.number}">
+                                    Income Received
+                                </label>
+                                <span style="font-weight: 600;">$</span>
+                                <input type="number" class="amount-input" placeholder="0.00" id="income-amount-${week.number}">
+                            </div>
+                        </div>
+
+                        <div class="bills-section">
+                            <div class="section-title">💳 Weekly Bills & Expenses</div>
+                            <div class="bill-item">
+                                <label>
+                                    <input type="checkbox" id="phone-${week.number}">
+                                    📱 Phone Bill
+                                </label>
+                                <span style="font-weight: 600;">Budget: $25 | Actual: $</span>
+                                <input type="number" class="amount-input" placeholder="25.00" id="phone-amount-${week.number}">
+                            </div>
+                            <div class="bill-item">
+                                <label>
+                                    <input type="checkbox" id="ipad-${week.number}">
+                                    📱 iPad Payment
+                                </label>
+                                <span style="font-weight: 600;">Budget: $60 | Actual: $</span>
+                                <input type="number" class="amount-input" placeholder="60.00" id="ipad-amount-${week.number}">
+                            </div>
+                            <div class="bill-item">
+                                <label>
+                                    <input type="checkbox" id="insurance-${week.number}">
+                                    🛡️ Insurance
+                                </label>
+                                <span style="font-weight: 600;">Budget: $22 | Actual: $</span>
+                                <input type="number" class="amount-input" placeholder="22.00" id="insurance-amount-${week.number}">
+                            </div>
+                            <div class="bill-item">
+                                <label>
+                                    <input type="checkbox" id="credit-${week.number}">
+                                    💳 Credit Card
+                                </label>
+                                <span style="font-weight: 600;">Budget: $25 | Actual: $</span>
+                                <input type="number" class="amount-input" placeholder="25.00" id="credit-amount-${week.number}">
+                            </div>
+                            <div class="bill-item">
+                                <label>
+                                    <input type="checkbox" id="bike-${week.number}">
+                                    🚲 Bike Payment
+                                </label>
+                                <span style="font-weight: 600;">Budget: $9 | Actual: $</span>
+                                <input type="number" class="amount-input" placeholder="9.00" id="bike-amount-${week.number}">
+                            </div>
+                            <div class="total-row">
+                                <strong>📊 Total Bills Budget: $141 | Total Actual: $<span id="bills-total-${week.number}">0.00</span></strong>
+                            </div>
+                        </div>
+
+                        <div class="savings-section">
+                            <div class="section-title">🏦 Weekly Savings</div>
+                            <div class="bill-item">
+                                <label>
+                                    <input type="checkbox" id="savings-${week.number}">
+                                    💎 Weekly Savings Goal
+                                </label>
+                                <span style="font-weight: 600;">Budget: $330 | Actual: $</span>
+                                <input type="number" class="amount-input" placeholder="330.00" id="savings-amount-${week.number}">
+                            </div>
+                            <div class="cumulative-highlight">
+                                🎯 Total Savings So Far: $<span id="cumulative-savings-${week.number}">0.00</span>
+                            </div>
+                        </div>
+
+                        <div class="spending-section">
+                            <div class="section-title">🛒 Daily Spending Tracker</div>
+                            <div class="spending-item">
+                                <label><strong>Monday:</strong></label>
+                                <span>$</span>
+                                <input type="number" class="amount-input daily-spending" placeholder="0.00" id="monday-${week.number}">
+                            </div>
+                            <div class="spending-item">
+                                <label><strong>Tuesday:</strong></label>
+                                <span>$</span>
+                                <input type="number" class="amount-input daily-spending" placeholder="0.00" id="tuesday-${week.number}">
+                            </div>
+                            <div class="spending-item">
+                                <label><strong>Wednesday:</strong></label>
+                                <span>$</span>
+                                <input type="number" class="amount-input daily-spending" placeholder="0.00" id="wednesday-${week.number}">
+                            </div>
+                            <div class="spending-item">
+                                <label><strong>Thursday:</strong></label>
+                                <span>$</span>
+                                <input type="number" class="amount-input daily-spending" placeholder="0.00" id="thursday-${week.number}">
+                            </div>
+                            <div class="spending-item">
+                                <label><strong>Friday:</strong></label>
+                                <span>$</span>
+                                <input type="number" class="amount-input daily-spending" placeholder="0.00" id="friday-${week.number}">
+                            </div>
+                            <div class="spending-item">
+                                <label><strong>Saturday:</strong></label>
+                                <span>$</span>
+                                <input type="number" class="amount-input daily-spending" placeholder="0.00" id="saturday-${week.number}">
+                            </div>
+                            <div class="spending-item">
+                                <label><strong>Sunday:</strong></label>
+                                <span>$</span>
+                                <input type="number" class="amount-input daily-spending" placeholder="0.00" id="sunday-${week.number}">
+                            </div>
+                            <div class="total-row">
+                                <strong>📈 Total Daily Spending: $<span id="daily-total-${week.number}">0.00</span></strong>
+                            </div>
+                            <div style="margin-top: 18px;">
+                                <div class="spending-item">
+                                    <label><strong>🥗 Groceries (separate):</strong></label>
+                                    <span>$</span>
+                                    <input type="number" class="amount-input" placeholder="0.00" id="groceries-${week.number}">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="summary">
+                            <div class="section-title">📈 Week Summary</div>
+                            <div>💰 Income: $<span id="summary-income-${week.number}">0.00</span></div>
+                            <div>💳 Total Bills: $<span id="summary-bills-${week.number}">0.00</span></div>
+                            <div>💎 Savings This Week: $<span id="summary-savings-${week.number}">0.00</span></div>
+                            <div>🛒 Total Spending: $<span id="summary-spending-${week.number}">0.00</span></div>
+                            <div><strong>💵 Remaining: $<span id="summary-remaining-${week.number}">0.00</span></strong></div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function updateCalculations(weekNumber) {
+            // Update bills total
+            const phoneAmount = parseFloat(document.getElementById(`phone-amount-${weekNumber}`).value) || 0;
+            const ipadAmount = parseFloat(document.getElementById(`ipad-amount-${weekNumber}`).value) || 0;
+            const insuranceAmount = parseFloat(document.getElementById(`insurance-amount-${weekNumber}`).value) || 0;
+            const creditAmount = parseFloat(document.getElementById(`credit-amount-${weekNumber}`).value) || 0;
+            const bikeAmount = parseFloat(document.getElementById(`bike-amount-${weekNumber}`).value) || 0;
+            
+            const billsTotal = phoneAmount + ipadAmount + insuranceAmount + creditAmount + bikeAmount;
+            document.getElementById(`bills-total-${weekNumber}`).textContent = billsTotal.toFixed(2);
+            
+            // Update daily spending total
+            const monday = parseFloat(document.getElementById(`monday-${weekNumber}`).value) || 0;
+            const tuesday = parseFloat(document.getElementById(`tuesday-${weekNumber}`).value) || 0;
+            const wednesday = parseFloat(document.getElementById(`wednesday-${weekNumber}`).value) || 0;
+            const thursday = parseFloat(document.getElementById(`thursday-${weekNumber}`).value) || 0;
+            const friday = parseFloat(document.getElementById(`friday-${weekNumber}`).value) || 0;
+            const saturday = parseFloat(document.getElementById(`saturday-${weekNumber}`).value) || 0;
+            const sunday = parseFloat(document.getElementById(`sunday-${weekNumber}`).value) || 0;
+            
+            const dailyTotal = monday + tuesday + wednesday + thursday + friday + saturday + sunday;
+            document.getElementById(`daily-total-${weekNumber}`).textContent = dailyTotal.toFixed(2);
+            
+            // Update summary
+            const income = parseFloat(document.getElementById(`income-amount-${weekNumber}`).value) || 0;
+            const savings = parseFloat(document.getElementById(`savings-amount-${weekNumber}`).value) || 0;
+            const groceries = parseFloat(document.getElementById(`groceries-${weekNumber}`).value) || 0;
+            
+            const totalSpending = groceries + dailyTotal;
+            const remaining = income - billsTotal - savings - totalSpending;
+            
+            document.getElementById(`summary-income-${weekNumber}`).textContent = income.toFixed(2);
+            document.getElementById(`summary-bills-${weekNumber}`).textContent = billsTotal.toFixed(2);
+            document.getElementById(`summary-savings-${weekNumber}`).textContent = savings.toFixed(2);
+            document.getElementById(`summary-spending-${weekNumber}`).textContent = totalSpending.toFixed(2);
+            document.getElementById(`summary-remaining-${weekNumber}`).textContent = remaining.toFixed(2);
+            
+            // Update cumulative savings for all weeks
+            updateCumulativeSavings();
+        }
+
+        function updateCumulativeSavings() {
+            const weeks = generateWeeks();
+            let cumulativeTotal = 0;
+            
+            weeks.forEach(week => {
+                const weekSavings = parseFloat(document.getElementById(`savings-amount-${week.number}`)?.value) || 0;
+                cumulativeTotal += weekSavings;
+                
+                const cumulativeElement = document.getElementById(`cumulative-savings-${week.number}`);
+                if (cumulativeElement) {
+                    cumulativeElement.textContent = cumulativeTotal.toFixed(2);
+                }
+            });
+        }
+
+        // Save field data
+        function saveFieldData(fieldId, value, isCheckbox = false) {
+            if (!budgetData.fields) budgetData.fields = {};
+            budgetData.fields[fieldId] = isCheckbox ? value : (value || '');
+            saveData();
+        }
+
+        // Load field data
+        function loadFieldData(fieldId, isCheckbox = false) {
+            if (!budgetData.fields) return isCheckbox ? false : '';
+            return budgetData.fields[fieldId] || (isCheckbox ? false : '');
+        }
+
+        function addEventListeners(weekNumber) {
+            const inputs = [
+                `income-amount-${weekNumber}`, `phone-amount-${weekNumber}`, `ipad-amount-${weekNumber}`,
+                `insurance-amount-${weekNumber}`, `credit-amount-${weekNumber}`, `bike-amount-${weekNumber}`,
+                `savings-amount-${weekNumber}`, `groceries-${weekNumber}`, 
+                `monday-${weekNumber}`, `tuesday-${weekNumber}`, `wednesday-${weekNumber}`,
+                `thursday-${weekNumber}`, `friday-${weekNumber}`, `saturday-${weekNumber}`, `sunday-${weekNumber}`
+            ];
+            
+            const checkboxes = [
+                `income-${weekNumber}`, `phone-${weekNumber}`, `ipad-${weekNumber}`,
+                `insurance-${weekNumber}`, `credit-${weekNumber}`, `bike-${weekNumber}`, `savings-${weekNumber}`
+            ];
+
+            // Add input listeners
+            inputs.forEach(inputId => {
+                const element = document.getElementById(inputId);
+                if (element) {
+                    // Load saved data
+                    element.value = loadFieldData(inputId);
+                    
+                    element.addEventListener('input', () => {
+                        updateCalculations(weekNumber);
+                        saveFieldData(inputId, element.value);
+                    });
+                }
+            });
+
+            // Add checkbox listeners
+            checkboxes.forEach(checkboxId => {
+                const element = document.getElementById(checkboxId);
+                if (element) {
+                    // Load saved data
+                    element.checked = loadFieldData(checkboxId, true);
+                    
+                    element.addEventListener('change', () => {
+                        saveFieldData(checkboxId, element.checked, true);
+                    });
+                }
+            });
+        }
+
+        function exportToCSV() {
+            const weeks = generateWeeks();
+            let csv = "Week,Date Range,Income Received,Income Amount,Phone Paid,Phone Amount,iPad Paid,iPad Amount,Insurance Paid,Insurance Amount,Credit Card Paid,Credit Amount,Bike Paid,Bike Amount,Savings Done,Savings Amount,Cumulative Savings,Monday,Tuesday,Wednesday,Thursday,Friday,Saturday,Sunday,Daily Total,Groceries,Total Spending,Total Bills,Remaining\n";
+            
+            weeks.forEach(week => {
+                const dateRange = `${formatDate(week.start)} - ${formatDate(week.end)} ${week.year}`;
+                const incomeCheck = document.getElementById(`income-${week.number}`)?.checke
